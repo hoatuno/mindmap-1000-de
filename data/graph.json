@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "https://www.lenguia.com/tools/most-common-words/german",
-    "version": "top-1000-2d",
+    "version": "top-1000-17topics",
     "totalWords": 1000,
     "rankRange": "1-1000"
   },
@@ -9,82 +9,138 @@
     {
       "id": "people",
       "name": "Con người & Gia đình",
-      "nameDe": "Menschen & Familie"
-    },
-    {
-      "id": "pronouns",
-      "name": "Đại từ & Xưng hô",
-      "nameDe": "Pronomen"
-    },
-    {
-      "id": "time",
-      "name": "Thời gian & Lịch trình",
-      "nameDe": "Zeit & Kalender"
+      "nameDe": "Menschen & Familie",
+      "category": "life",
+      "iconId": "fluent-emoji-flat:man",
+      "order": 1
     },
     {
       "id": "home",
       "name": "Nhà cửa & Đời sống",
-      "nameDe": "Zuhause & Alltag"
+      "nameDe": "Zuhause & Alltag",
+      "category": "life",
+      "iconId": "fluent-emoji-flat:house",
+      "order": 2
     },
     {
       "id": "food",
       "name": "Ăn uống & Sức khỏe",
-      "nameDe": "Essen & Gesundheit"
+      "nameDe": "Essen & Gesundheit",
+      "category": "life",
+      "iconId": "fluent-emoji-flat:fork-and-knife-with-plate",
+      "order": 3
     },
     {
       "id": "motion",
       "name": "Di chuyển & Địa điểm",
-      "nameDe": "Bewegung & Orte"
-    },
-    {
-      "id": "actions",
-      "name": "Hành động cốt lõi",
-      "nameDe": "Handlungen"
-    },
-    {
-      "id": "thinking",
-      "name": "Tư duy & Cảm xúc",
-      "nameDe": "Denken & Gefühle"
-    },
-    {
-      "id": "talk",
-      "name": "Giao tiếp & Ngôn ngữ",
-      "nameDe": "Sprache & Kontakt"
-    },
-    {
-      "id": "work",
-      "name": "Công việc & Tiền bạc",
-      "nameDe": "Arbeit & Geld"
-    },
-    {
-      "id": "society",
-      "name": "Xã hội & Thế giới",
-      "nameDe": "Gesellschaft & Welt"
+      "nameDe": "Bewegung & Orte",
+      "category": "life",
+      "iconId": "fluent-emoji-flat:footprints",
+      "order": 4
     },
     {
       "id": "nature",
       "name": "Tự nhiên & Vật thể",
-      "nameDe": "Natur & Dinge"
+      "nameDe": "Natur & Dinge",
+      "category": "life",
+      "iconId": "fluent-emoji-flat:seedling",
+      "order": 5
     },
     {
-      "id": "qualities",
-      "name": "Tính chất & Đối lập",
-      "nameDe": "Eigenschaften"
+      "id": "actions",
+      "name": "Hành động cốt lõi",
+      "nameDe": "Handlungen",
+      "category": "action",
+      "iconId": "fluent-emoji-flat:hammer-and-wrench",
+      "order": 6
+    },
+    {
+      "id": "talk",
+      "name": "Giao tiếp & Ngôn ngữ",
+      "nameDe": "Sprache & Kontakt",
+      "category": "action",
+      "iconId": "fluent-emoji-flat:speaking-head",
+      "order": 7
+    },
+    {
+      "id": "thinking",
+      "name": "Tư duy & Cảm xúc",
+      "nameDe": "Denken & Gefühle",
+      "category": "action",
+      "iconId": "fluent-emoji-flat:brain",
+      "order": 8
+    },
+    {
+      "id": "work",
+      "name": "Công việc & Tiền bạc",
+      "nameDe": "Arbeit & Geld",
+      "category": "action",
+      "iconId": "fluent-emoji-flat:money-bag",
+      "order": 9
+    },
+    {
+      "id": "society",
+      "name": "Xã hội & Thế giới",
+      "nameDe": "Gesellschaft & Welt",
+      "category": "action",
+      "iconId": "fluent-emoji-flat:globe-showing-europe-africa",
+      "order": 10
+    },
+    {
+      "id": "time",
+      "name": "Thời gian & Lịch trình",
+      "nameDe": "Zeit & Kalender",
+      "category": "time-quality",
+      "iconId": "fluent-emoji-flat:alarm-clock",
+      "order": 11
+    },
+    {
+      "id": "qualities-core",
+      "name": "Tính chất cơ bản & Đối lập",
+      "nameDe": "Gegensätze & Basis",
+      "category": "time-quality",
+      "iconId": "fluent-emoji-flat:thumbs-up",
+      "order": 12
+    },
+    {
+      "id": "qualities-desc",
+      "name": "Trạng thái & Miêu tả",
+      "nameDe": "Zustand & Beschreibung",
+      "category": "time-quality",
+      "iconId": "fluent-emoji-flat:sparkles",
+      "order": 13
+    },
+    {
+      "id": "pronouns",
+      "name": "Đại từ & Xưng hô",
+      "nameDe": "Pronomen",
+      "category": "grammar",
+      "iconId": "fluent-emoji-flat:busts-in-silhouette",
+      "order": 14
     },
     {
       "id": "prepositions",
       "name": "Giới từ & Không gian",
-      "nameDe": "Präpositionen"
+      "nameDe": "Präpositionen",
+      "category": "grammar",
+      "iconId": "fluent-emoji-flat:compass",
+      "order": 15
     },
     {
       "id": "modifiers",
       "name": "Trạng từ & Mức độ",
-      "nameDe": "Adverbien & Grad"
+      "nameDe": "Adverbien & Grad",
+      "category": "grammar",
+      "iconId": "fluent-emoji-flat:high-voltage",
+      "order": 16
     },
     {
       "id": "logic",
       "name": "Liên từ & Ngữ pháp",
-      "nameDe": "Verbindung & Grammatik"
+      "nameDe": "Verbindung & Grammatik",
+      "category": "grammar",
+      "iconId": "fluent-emoji-flat:puzzle-piece",
+      "order": 17
     }
   ],
   "nodes": [
@@ -987,7 +1043,7 @@
       "sfx": "positive",
       "visualCue": "👍",
       "memoryHook": "Giơ ngón cái 'gut' — giống 'good', cảm giác thật tuyệt!",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-41-gut.mp3"
     },
     {
@@ -2945,7 +3001,7 @@
       "sfx": "positive",
       "visualCue": "✔️",
       "memoryHook": "Dấu tích xanh chuẩn xác 'richtig' — đúng rồi!",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-130-richtig.mp3"
     },
     {
@@ -3121,7 +3177,7 @@
       "sfx": "eye",
       "visualCue": "☀️",
       "memoryHook": "Bầu trời quang đãng 'klar' — rõ ràng, sáng sủa!",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-138-klar.mp3"
     },
     {
@@ -3209,7 +3265,7 @@
       "sfx": "positive",
       "visualCue": "🌸",
       "memoryHook": "Bông hoa nở rộ 'schön' — đẹp tuyệt vời!",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-142-schoen.mp3"
     },
     {
@@ -3649,7 +3705,7 @@
       "sfx": "big",
       "visualCue": "🏔️",
       "memoryHook": "Ngọn núi khổng lồ 'groß' — to lớn, vĩ đại.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-162-gross.mp3"
     },
     {
@@ -3913,7 +3969,7 @@
       "sfx": "positive",
       "visualCue": "🛡️",
       "memoryHook": "Chiếc khiên kiên cố 'sicher' — chắc chắn, an toàn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-174-sicher.mp3"
     },
     {
@@ -4155,7 +4211,7 @@
       "sfx": "motion",
       "visualCue": "🏎️",
       "memoryHook": "Đồng hồ tốc độ vút lên 'schnell' — thật nhanh!",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-185-schnell.mp3"
     },
     {
@@ -4177,7 +4233,7 @@
       "sfx": "clock",
       "visualCue": "🏛️",
       "memoryHook": "Đồ cổ phủ bụi 'alt' — gần âm 'old', cũ kỹ, già.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-186-alt.mp3"
     },
     {
@@ -4265,7 +4321,7 @@
       "sfx": "big",
       "visualCue": "⭐",
       "memoryHook": "Ngôi sao vàng nổi bật 'wichtig' — cực kỳ quan trọng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-190-wichtig.mp3"
     },
     {
@@ -4375,7 +4431,7 @@
       "sfx": "positive",
       "visualCue": "🆕",
       "memoryHook": "Ánh sao mới tinh 'neu' — gần âm 'new', mới mẻ!",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-195-neu.mp3"
     },
     {
@@ -4485,7 +4541,7 @@
       "sfx": "negative",
       "visualCue": "🪦",
       "memoryHook": "Lạnh lẽo im lìm 'tot' — đã chết.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-200-tot.mp3"
     },
     {
@@ -4551,7 +4607,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Chú kiến tí hon dưới kính lúp: klein là nhỏ bé.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-203-klein.mp3"
     },
     {
@@ -4617,7 +4673,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Nụ cười dịu dàng ấm áp: nett là tử tế, dễ thương.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-206-nett.mp3"
     },
     {
@@ -4991,7 +5047,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Ngón cái chúc xuống lắc đầu chê: schlecht là xấu, tệ.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-223-schlecht.mp3"
     },
     {
@@ -5563,7 +5619,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Đỏ mặt bốc khói tuôn lời bực dọc: verdammt — trời đất, bực thật!",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-249-verdammt.mp3"
     },
     {
@@ -5915,7 +5971,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Cây thước thẳng kéo dài tít tắp: lang là dài.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-265-lang.mp3"
     },
     {
@@ -5981,7 +6037,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Đường biểu đồ tăng vọt đầy phấn khởi: besser là tốt hơn hẳn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-268-besser.mp3"
     },
     {
@@ -6047,7 +6103,7 @@
       "sfx": "question",
       "visualCue": "",
       "memoryHook": "Gương mặt chú hề khiến ai cũng ngớ người: komisch là kỳ lạ, buồn cười.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-271-komisch.mp3"
     },
     {
@@ -6135,7 +6191,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Đôi mắt lé tinh quái lè lưỡi trêu: verrückt là điên rồ, lập dị.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-275-verrueckt.mp3"
     },
     {
@@ -6465,7 +6521,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Dấu tích chuẩn xác xác nhận điều có thật: wahr là chân thật.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-290-wahr.mp3"
     },
     {
@@ -6575,7 +6631,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Gương mặt ngơ ngác làm chuyện dại dột: dumm là ngốc nghếch.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-295-dumm.mp3"
     },
     {
@@ -6619,7 +6675,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Đôi sừng đỏ mặt cau có giận dữ: böse là tức giận, độc ác.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-297-boese.mp3"
     },
     {
@@ -6641,7 +6697,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Lưỡi kéo cắt gọn đoạn dây ngắn cũn: kurz là ngắn gọn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-298-kurz.mp3"
     },
     {
@@ -6663,7 +6719,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Quả tạ sắt nặng trĩu kéo cong cánh tay: schwer là nặng, khó nhằn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-299-schwer.mp3"
     },
     {
@@ -6707,7 +6763,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Chiếc lông vũ trắng bay lơ lửng trong gió: leicht là nhẹ tênh, dễ dàng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-301-leicht.mp3"
     },
     {
@@ -6883,7 +6939,7 @@
       "sfx": "neutral",
       "visualCue": "",
       "memoryHook": "Nhún vai thản nhiên không bận tâm: egal — sao cũng được hết.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-309-egal.mp3"
     },
     {
@@ -7081,7 +7137,7 @@
       "sfx": "voice",
       "visualCue": "",
       "memoryHook": "Chiếc loa mở hết cỡ vang dội cả phòng: laut là ồn ào, to tiếng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-318-laut.mp3"
     },
     {
@@ -7169,7 +7225,7 @@
       "sfx": "night",
       "visualCue": "",
       "memoryHook": "Khuôn mặt thư thái giữa không gian tĩnh lặng: ruhig là yên ả, bình tĩnh.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-322-ruhig.mp3"
     },
     {
@@ -7433,7 +7489,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Đóa hồng tươi thắm dịu dàng khoe sắc: hübsch là xinh xắn, ưa nhìn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-334-huebsch.mp3"
     },
     {
@@ -8049,7 +8105,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Cười tít mắt nghe chuyện tếu táo: lustig là vui nhộn, hài hước.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-362-lustig.mp3"
     },
     {
@@ -8225,7 +8281,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Cánh tay gồng cơ bắp đầy nội lực: stark là mạnh mẽ.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-370-stark.mp3"
     },
     {
@@ -8291,7 +8347,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Vận động viên vào vạch chờ còi xuất phát: bereit là sẵn sàng!",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-373-bereit.mp3"
     },
     {
@@ -8335,7 +8391,7 @@
       "sfx": "water",
       "visualCue": "",
       "memoryHook": "Bông tuyết rơi làm đôi tay lạnh buốt: kalt là lạnh giá.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-375-kalt.mp3"
     },
     {
@@ -8423,7 +8479,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Tách trà bốc khói sưởi ấm đôi bàn tay: warm là ấm áp.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-379-warm.mp3"
     },
     {
@@ -8511,7 +8567,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Ngọn lửa rực cháy tỏa hơi nóng bỏng: heiß là nóng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-383-heiss.mp3"
     },
     {
@@ -8577,7 +8633,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Đèn còi đỏ nhấp nháy báo động khẩn cấp: schlimm là tồi tệ, nghiêm trọng.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-386-schlimm.mp3"
     },
     {
@@ -8665,7 +8721,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Dấu gạch chéo đỏ to tướng trên bài làm: falsch là sai rồi.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-390-falsch.mp3"
     },
     {
@@ -8687,7 +8743,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Đỉnh núi tuyết vươn thẳng chạm mây trời: hoch là cao vút.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-391-hoch.mp3"
     },
     {
@@ -8775,7 +8831,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Đảo mắt ngao ngán trước chuyện dở hơi: blöd là ngớ ngẩn, chán phèo.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-395-bloed.mp3"
     },
     {
@@ -8907,7 +8963,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Biển báo tia sét vàng nhấp nháy cảnh báo vùng cực kỳ nguy hiểm.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-401-gefaehrlich.mp3"
     },
     {
@@ -9017,7 +9073,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Mặt xúc xắc hiện đủ sáu chấm tròn đều tăm tắp.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-406-sechs.mp3"
     },
     {
@@ -9039,7 +9095,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Cầu vồng rực rỡ đủ bảy sắc màu vắt ngang bầu trời.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-407-sieben.mp3"
     },
     {
@@ -9061,7 +9117,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Chú bạch tuộc vẫy cả tám xúc tu đếm tròn số tám.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-408-acht.mp3"
     },
     {
@@ -9083,7 +9139,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Phím số chín sáng rực, chỉ còn một bước nữa là chạm mười.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-409-neun.mp3"
     },
     {
@@ -9127,7 +9183,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Pháo hoa bung nở rực sáng khi thốt lên lời khen thật tuyệt vời.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-411-toll.mp3"
     },
     {
@@ -9259,7 +9315,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Chồi non tươi mơn mởn vươn lên đầy sức sống tuổi trẻ.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-417-jung.mp3"
     },
     {
@@ -9325,7 +9381,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Cánh cửa hé mở đón luồng sáng báo hiệu mọi chuyện đều khả thi.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-420-moeglich.mp3"
     },
     {
@@ -9391,7 +9447,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Con đường thẳng tắp kéo dài hút tầm mắt tới tận chân trời xa.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-423-weit.mp3"
     },
     {
@@ -9567,7 +9623,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Hai bánh răng khớp khít vào nhau quay trơn tru vừa vặn.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-431-passen.mp3"
     },
     {
@@ -9589,7 +9645,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Giơ thẳng một ngón trỏ bắt đầu đếm từ số một đầu tiên.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-432-eins.mp3"
     },
     {
@@ -9699,7 +9755,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Chú rùa nhỏ thong thả bò từng bước cực kỳ chậm rãi.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-437-langsam.mp3"
     },
     {
@@ -10007,7 +10063,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Đôi mày nhíu chặt, gương mặt điềm tĩnh cực kỳ nghiêm túc.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-451-ernst.mp3"
     },
     {
@@ -10073,7 +10129,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Cánh chim bồ câu tung bay sải cánh giữa bầu trời tự do.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-454-frei.mp3"
     },
     {
@@ -10249,7 +10305,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Pin sạc xanh kín 100% hoặc chiếc cốc rót đầy tràn miệng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-462-voll.mp3"
     },
     {
@@ -10293,7 +10349,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Siêu anh hùng mặc áo choàng tung bay ăn mừng kết quả xuất sắc.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-464-super.mp3"
     },
     {
@@ -10425,7 +10481,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Viên kim cương lấp lánh không một tì vết thật hoàn hảo.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-470-perfekt.mp3"
     },
     {
@@ -10689,7 +10745,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Đeo kính râm đen mỉm cười tự tin trông thật ngầu.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-482-cool.mp3"
     },
     {
@@ -10887,7 +10943,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Hai tay ôm má hét toáng lên khi chứng kiến cảnh tượng kinh khủng.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-491-schrecklich.mp3"
     },
     {
@@ -11019,7 +11075,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Quả cam cắt đôi chia đều đúng một nửa tròn trịa.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-497-halb.mp3"
     },
     {
@@ -11085,7 +11141,7 @@
       "sfx": "heart",
       "visualCue": "",
       "memoryHook": "Dấu vân tay độc nhất khẳng định quyền sở hữu của riêng mình.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-500-eigen.mp3"
     },
     {
@@ -11305,7 +11361,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Một ngọn nến đơn độc tỏa sáng giữa cả căn phòng mênh mông.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-510-einzige.mp3"
     },
     {
@@ -11459,7 +11515,7 @@
       "sfx": "gender_die",
       "visualCue": "",
       "memoryHook": "Trái dâu tây chín mọng đỏ rực rỡ nổi bật giữa lá xanh.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-517-rot.mp3"
     },
     {
@@ -11635,7 +11691,7 @@
       "sfx": "night",
       "visualCue": "",
       "memoryHook": "Màn đêm đen kịt phủ kín không gian khi tắt hết đèn tối om.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-525-dunkel.mp3"
     },
     {
@@ -11767,7 +11823,7 @@
       "sfx": "eye",
       "visualCue": "",
       "memoryHook": "Đôi mắt sáng rực hướng về cuốn sách cuốn hút đầy thú vị.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-531-interessant.mp3"
     },
     {
@@ -11789,7 +11845,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Vách núi dựng đứng phải gồng sức leo lên từng bậc thật khó khăn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-532-schwierig.mp3"
     },
     {
@@ -11899,7 +11955,7 @@
       "sfx": "door",
       "visualCue": "",
       "memoryHook": "Ổ khóa bật mở toang sẵn sàng đón luồng gió mát ùa vào.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-537-offen.mp3"
     },
     {
@@ -12075,7 +12131,7 @@
       "sfx": "gender_die",
       "visualCue": "",
       "memoryHook": "Thẻ phân loại màu đỏ (die) chia từng kiểu dáng và cách thức riêng.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-545-art.mp3"
     },
     {
@@ -12163,7 +12219,7 @@
       "sfx": "night",
       "visualCue": "",
       "memoryHook": "Viên than đen tuyền bóng mịn như màu mực tàu đậm đặc.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-549-schwarz.mp3"
     },
     {
@@ -12493,7 +12549,7 @@
       "sfx": "neutral",
       "visualCue": "",
       "memoryHook": "Bông tuyết tinh khôi phủ trắng muốt khắp cành cây mùa đông.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-564-weiss.mp3"
     },
     {
@@ -12515,7 +12571,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Màn hình điện thoại nứt toác vụn vỡ không bật lên được nữa.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-565-kaputt.mp3"
     },
     {
@@ -12603,7 +12659,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Khung cảnh cầu vồng lấp lánh ánh sao khiến lòng trầm trồ tuyệt diệu.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-569-wunderbar.mp3"
     },
     {
@@ -13241,7 +13297,7 @@
       "sfx": "neutral",
       "visualCue": "",
       "memoryHook": "Đường thẳng ngang cân bằng đều đặn không có gì khác thường.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-598-normal.mp3"
     },
     {
@@ -13417,7 +13473,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Đáy đại dương thẳm sâu thăm thẳm, lặn mãi chưa chạm cát.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-606-tief.mp3"
     },
     {
@@ -13461,7 +13517,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Khối kim cương rắn chắc, gõ búa vào vang tiếng chát chúa.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-608-hart.mp3"
     },
     {
@@ -13791,7 +13847,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Cắn miếng chanh vàng chua loét, mặt nhăn tít như đang nổi cáu.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-623-sauer.mp3"
     },
     {
@@ -13835,7 +13891,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Bức tường gạch chắn kín lối đi cùng dấu gạch chéo cấm tuyệt đối.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-625-unmoeglich.mp3"
     },
     {
@@ -13857,7 +13913,7 @@
       "sfx": "question",
       "visualCue": "",
       "memoryHook": "Khuôn mặt ẩn sau chiếc mặt nạ bí ẩn ở một vùng đất lạ lẫm.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-626-fremd.mp3"
     },
     {
@@ -13945,7 +14001,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Ngôi sao rực sáng trên đại lộ danh vọng ai đi qua cũng nhận ra.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-630-bekannt.mp3"
     },
     {
@@ -14869,7 +14925,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Tia sét đỏ (die) bùng nổ nguồn sức mạnh dồi dào không giới hạn.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-672-kraft.mp3"
     },
     {
@@ -15045,7 +15101,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Cái đầu nổ tung pháo hoa vì chứng kiến kỳ tích không tưởng.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-680-unglaublich.mp3"
     },
     {
@@ -15155,7 +15211,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Đưa ngón tay lên môi ra hiệu suỵt, giữ không gian thật yên ắng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-685-leise.mp3"
     },
     {
@@ -15265,7 +15321,7 @@
       "sfx": "neutral",
       "visualCue": "",
       "memoryHook": "Bảng màu rực rỡ đủ sắc thái, mỗi mảng một nét riêng biệt.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-690-verschieden.mp3"
     },
     {
@@ -15507,7 +15563,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Cái tổ trống trơn chẳng còn gì bên trong, chỉ thấy đáy trơ trọi.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-701-leer.mp3"
     },
     {
@@ -16167,7 +16223,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Ngáp dài thườn thượt, mắt lim dim nhìn kim đồng hồ nhích từng giây.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-731-langweilig.mp3"
     },
     {
@@ -16409,7 +16465,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Chiếc lá non mơn mởn nhuộm sắc xanh lá cây tươi mát dịu mắt.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-742-gruen.mp3"
     },
     {
@@ -16475,7 +16531,7 @@
       "sfx": "water",
       "visualCue": "",
       "memoryHook": "Vòm trời quang đãng và mặt biển sâu thẳm hòa chung sắc xanh dương.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-745-blau.mp3"
     },
     {
@@ -16607,7 +16663,7 @@
       "sfx": "neutral",
       "visualCue": "",
       "memoryHook": "Chiếc đinh ốc không thể thiếu để giữ toàn bộ cỗ máy đứng vững.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-751-noetig.mp3"
     },
     {
@@ -17311,7 +17367,7 @@
       "sfx": "night",
       "visualCue": "",
       "memoryHook": "Đeo kính râm giấu kín trong bóng tối, khóa môi không để lộ nửa lời.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-783-geheim.mp3"
     },
     {
@@ -17531,7 +17587,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Nháy mắt lè lưỡi tinh nghịch khiến ai nghe cũng bật cười thích thú.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-793-witzig.mp3"
     },
     {
@@ -17597,7 +17653,7 @@
       "sfx": "eye",
       "visualCue": "",
       "memoryHook": "Chú cáo tinh anh đeo kính nảy ra sáng kiến giải đố trong chớp mắt.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-796-schlau.mp3"
     },
     {
@@ -17707,7 +17763,7 @@
       "sfx": "eye",
       "visualCue": "",
       "memoryHook": "Bước từng bước chậm, mắt nhìn kỹ mặt đất trơn trượt phía trước.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-801-vorsichtig.mp3"
     },
     {
@@ -17839,7 +17895,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Mảnh ghép cuối khớp khít, bức tranh hoàn chỉnh trọn vẹn trăm phần trăm.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-807-komplett.mp3"
     },
     {
@@ -18213,7 +18269,7 @@
       "sfx": "heart",
       "visualCue": "",
       "memoryHook": "Đặt tay lên ngực trái, ánh mắt trong veo nói lời hoàn toàn thật thà.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-824-ehrlich.mp3"
     },
     {
@@ -18301,7 +18357,7 @@
       "sfx": "neutral",
       "visualCue": "",
       "memoryHook": "Mặt đất sa mạc nứt nẻ dưới nắng gắt, không còn một giọt nước.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-828-trocken.mp3"
     },
     {
@@ -18345,7 +18401,7 @@
       "sfx": "heart",
       "visualCue": "",
       "memoryHook": "Chạm tay vào chiếc lông vũ bồng bềnh mềm êm nhẹ tựa làn mây.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-830-weich.mp3"
     },
     {
@@ -18565,7 +18621,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Chú sư tử bờm vàng ngẩng cao đầu tiến bước không chút run sợ.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-840-mutig.mp3"
     },
     {
@@ -18807,7 +18863,7 @@
       "sfx": "question",
       "visualCue": "",
       "memoryHook": "Đeo kính một mắt nhướng mày ngơ ngác trước điều kỳ quặc khó hiểu.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-851-seltsam.mp3"
     },
     {
@@ -18895,7 +18951,7 @@
       "sfx": "coin",
       "visualCue": "",
       "memoryHook": "Túi tiền vàng nặng trĩu lấp lánh chất đầy trong kho báu lớn.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-855-reich.mp3"
     },
     {
@@ -18961,7 +19017,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Lộn hai túi quần trống rỗng chẳng còn sót lấy một đồng xu.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-858-arm.mp3"
     },
     {
@@ -19005,7 +19061,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Ánh sao lấp lánh rực rỡ tạo nên khung cảnh đẹp đến ngỡ ngàng.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-860-wunderschoen.mp3"
     },
     {
@@ -19115,7 +19171,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Ôm hai má la thất thanh trước cảnh tượng quá đỗi kinh hoàng.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-865-furchtbar.mp3"
     },
     {
@@ -19159,7 +19215,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Vạch pin cạn đỏ chỉ còn một chấm, tay chân rã rời thiếu sức.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-867-schwach.mp3"
     },
     {
@@ -19247,7 +19303,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Khuôn mặt mọc sừng cười khẩy lộ rõ vẻ xấu tính và nhỏ nhen.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-871-gemein.mp3"
     },
     {
@@ -19467,7 +19523,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Ngôi sao vàng tỏa sáng rực rỡ giữa thảm đỏ được mọi người săn đón.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-881-beruehmt.mp3"
     },
     {
@@ -19533,7 +19589,7 @@
       "sfx": "eye",
       "visualCue": "",
       "memoryHook": "Bóng đèn bật sáng rực xua tan bóng tối khắp căn phòng rộng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-884-hell.mp3"
     },
     {
@@ -20061,7 +20117,7 @@
       "sfx": "big",
       "visualCue": "",
       "memoryHook": "Chồng sách dày cộp nặng trĩu xếp cao ngang tầm vai.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-908-dick.mp3"
     },
     {
@@ -20413,7 +20469,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Chú cú tinh anh mắt sáng thông thái giải gọn mọi câu đố hóc búa.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-924-klug.mp3"
     },
     {
@@ -20743,7 +20799,7 @@
       "sfx": "eye",
       "visualCue": "",
       "memoryHook": "Sắc vàng tươi rực rỡ như bông hướng dương đón ánh nắng trưa.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-939-gelb.mp3"
     },
     {
@@ -20919,7 +20975,7 @@
       "sfx": "eye",
       "visualCue": "",
       "memoryHook": "Sắc xám tro trầm lặng như tảng đá cuội dưới bầu trời nhiều mây.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-947-grau.mp3"
     },
     {
@@ -21161,7 +21217,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Quét dọn tinh tươm, mặt sàn lau bóng loáng không một hạt bụi.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-958-sauber.mp3"
     },
     {
@@ -21183,7 +21239,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Đeo kính râm cười tươi cực ngầu vì mọi thứ quá đỉnh.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-959-geil.mp3"
     },
     {
@@ -21271,7 +21327,7 @@
       "sfx": "positive",
       "visualCue": "",
       "memoryHook": "Cái bắt tay sòng phẳng, chia đều mọi phần chẳng hề thiên vị.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-963-fair.mp3"
     },
     {
@@ -21403,7 +21459,7 @@
       "sfx": "negative",
       "visualCue": "",
       "memoryHook": "Bùn đất lấm lem dính đầy vết bẩn trên chiếc áo trắng tinh.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-969-schmutzig.mp3"
     },
     {
@@ -21711,7 +21767,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Hai bức tường ép sát lại chỉ chừa một lối đi hẹp nhỏ xíu.",
-      "cluster": "qualities",
+      "cluster": "qualities-desc",
       "audio": "audio/w-983-eng.mp3"
     },
     {
@@ -21821,7 +21877,7 @@
       "sfx": "small",
       "visualCue": "",
       "memoryHook": "Tờ giấy mỏng tang nhẹ tênh khẽ uốn cong theo một làn gió thoảng.",
-      "cluster": "qualities",
+      "cluster": "qualities-core",
       "audio": "audio/w-988-duenn.mp3"
     },
     {
@@ -28917,6 +28973,28 @@
       "target": "w-152-haus",
       "type": "topic",
       "label": "Cùng cụm chủ đề"
+    }
+  ],
+  "categories": [
+    {
+      "id": "life",
+      "name": "Đời sống & Con người",
+      "order": 1
+    },
+    {
+      "id": "action",
+      "name": "Hành động & Công việc",
+      "order": 2
+    },
+    {
+      "id": "time-quality",
+      "name": "Thời gian & Tính chất",
+      "order": 3
+    },
+    {
+      "id": "grammar",
+      "name": "Khung câu & Ngữ pháp",
+      "order": 4
     }
   ]
 }

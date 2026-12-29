@@ -63,16 +63,269 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
   background-color: var(--bg-board);
+  background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
   color: var(--ink);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
   line-height: 1.35;
   -webkit-font-smoothing: antialiased;
 }
 
+body.is-mindmap-mode,
+body.is-mindmap-mode .app-root {
+  height: 100dvh;
+  overflow: hidden;
+}
+
 .app-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.topic-hub[hidden],
+.mindmap-screen[hidden] {
+  display: none;
+}
+
+/* SCREEN 1: 17-Topic Library Hub */
+.topic-hub {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 12px 48px;
+}
+
+.hub-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hub-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hub-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.hub-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 210px;
+}
+
+.hub-progress-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--das-color);
+}
+
+.hub-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.hub-progress-fill {
+  height: 100%;
+  background: var(--das-color);
+  border-radius: 999px;
+}
+
+.hub-search-wrap {
+  position: relative;
+}
+
+.hub-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-search-input:focus {
+  outline: 2px solid var(--der-color);
+  outline-offset: -1px;
+}
+
+.hub-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hub-cat-tab {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hub-cat-tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.hub-topics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hub-category-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-category-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  padding-left: 4px;
+}
+
+.topic-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.topic-card {
+  min-width: 0;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topic-card:hover {
+  border-color: var(--der-color);
+  box-shadow: var(--shadow-md);
+}
+
+.topic-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topic-card-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topic-card-icon svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.topic-card-titles {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.topic-card-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.topic-card-de {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.topic-card-count {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--der-bg);
+  color: var(--der-color);
+  border: 1px solid var(--der-border);
+  flex-shrink: 0;
+}
+
+.topic-card-cefr {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.topic-card-preview {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topic-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topic-card-progress-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--das-color);
+}
+
+/* SCREEN 2: Mindmap Screen */
+.mindmap-screen {
   position: relative;
   width: 100vw;
   height: 100dvh;
@@ -370,6 +623,52 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.hud-nav-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-back-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mm-root-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mm-root-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-root-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.conn-chip--portal {
+  background: var(--adjective-bg);
+  border-color: var(--adjective-border);
+  color: var(--adjective-color);
 }
 
 .hud-brand {
@@ -918,7 +1217,18 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+@media (min-width: 640px) {
+  .topic-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 768px) {
+  .hub-title-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
   .zoom-controls {
     top: 74px;
     right: 14px;
@@ -964,5 +1274,11 @@ body {
   .popup-memory-hook {
     flex: 1 1 auto;
     max-width: 280px;
+  }
+}
+
+@media (min-width: 960px) {
+  .topic-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

@@ -3,18 +3,25 @@
 
   const EXPLORED_KEY = 'mindmap_2d_top1000_explored_v1';
   const MASTERY_KEY = 'mindmap_2d_top1000_mastery_v1';
-  const MIN_ZOOM = 0.08;
+  const MIN_ZOOM = 0.2;
   const MAX_ZOOM = 2.2;
 
   const CATEGORY_META = {
-    der: { label: 'der (Đực)', short: 'der', color: '#2563EB' },
-    die: { label: 'die (Cái)', short: 'die', color: '#DC2626' },
-    das: { label: 'das (Trung)', short: 'das', color: '#16A34A' },
-    pl: { label: 'pl. (Số nhiều)', short: 'pl.', color: '#0D9488' },
+    der: { label: 'Danh từ Đực (der)', short: 'der', color: '#2563EB' },
+    die: { label: 'Danh từ Cái (die)', short: 'die', color: '#DC2626' },
+    das: { label: 'Danh từ Trung (das)', short: 'das', color: '#16A34A' },
+    pl: { label: 'Số nhiều (pl.)', short: 'pl.', color: '#0D9488' },
     verb: { label: 'Động từ', short: 'V', color: '#D97706' },
     adjective: { label: 'Tính từ', short: 'Adj', color: '#9333EA' },
     adverb: { label: 'Trạng từ', short: 'Adv', color: '#DB2777' },
-    grammar: { label: 'Chức năng', short: 'Gr', color: '#475569' },
+    grammar: { label: 'Từ chức năng', short: 'Gr', color: '#475569' },
+  };
+
+  const CEFR_META = {
+    A1: { label: 'A1 • Cốt lõi', color: '#16A34A' },
+    A2: { label: 'A2 • Mở rộng', color: '#2563EB' },
+    B1: { label: 'B1 • Trung cấp', color: '#9333EA' },
+    B2: { label: 'B2 • Nâng cao', color: '#D97706' },
   };
 
   const LINK_META = {
@@ -25,13 +32,19 @@
   };
 
   const state = {
-    graph: { meta: {}, clusters: [], nodes: [], links: [] },
+    graph: { meta: {}, categories: [], clusters: [], nodes: [], links: [] },
     nodeMap: new Map(),
     clusterMap: new Map(),
+    clusterNodesMap: new Map(),
     adjMap: new Map(),
-    clusterPos: new Map(),
+    subBranchPos: new Map(),
     nodePos: new Map(),
-    bounds: { minX: -1600, maxX: 1600, minY: -1600, maxY: 1600 },
+    bounds: { minX: -1200, maxX: 1200, minY: -1200, maxY: 1200 },
+
+    screen: 'hub', // 'hub' | 'mindmap'
+    hubCategoryFilter: 'all',
+    activeClusterId: null,
+    branchMode: 'pos', // 'pos' | 'cefr'
 
     exploredIds: new Set(),
     masteryMap: new Map(),
@@ -44,7 +57,7 @@
     // Pan & Zoom Camera
     tx: 0,
     ty: 0,
-    zoom: 0.72,
+    zoom: 0.88,
 
     // Pointer state
     pointers: new Map(),
@@ -55,21 +68,33 @@
     startTy: 0,
     dragDistance: 0,
     pinchStartDist: 0,
-    pinchStartZoom: 0.78,
+    pinchStartZoom: 0.88,
   };
 
   const els = {
+    // Screen 1: Topic Hub
+    topicHub: document.getElementById('topic-hub'),
+    hubProgressBadge: document.getElementById('hub-progress-badge'),
+    hubProgressFill: document.getElementById('hub-progress-fill'),
+    hubSearchInput: document.getElementById('hub-search-input'),
+    hubSearchDropdown: document.getElementById('hub-search-dropdown'),
+    hubCatTabs: document.getElementById('hub-cat-tabs'),
+    hubTopicsContainer: document.getElementById('hub-topics-container'),
+
+    // Screen 2: Mindmap Screen
+    mindmapScreen: document.getElementById('mindmap-screen'),
     viewport: document.getElementById('mindmap-viewport'),
     world: document.getElementById('mindmap-world'),
     edgesSvg: document.getElementById('mindmap-edges'),
     edgesActiveSvg: document.getElementById('mindmap-edges-active'),
     nodesLayer: document.getElementById('mindmap-nodes-layer'),
 
-    hudTitle: document.getElementById('hud-title'),
-    progressBadge: document.getElementById('progress-badge'),
+    btnBackHub: document.getElementById('btn-back-hub'),
+    clusterSelect: document.getElementById('cluster-select'),
+    topicProgressBadge: document.getElementById('topic-progress-badge'),
     searchInput: document.getElementById('search-input'),
     searchDropdown: document.getElementById('search-dropdown'),
-    clusterSelect: document.getElementById('cluster-select'),
+    btnBranchMode: document.getElementById('btn-branch-mode'),
     btnToggleSfx: document.getElementById('btn-toggle-sfx'),
     btnToggleRecall: document.getElementById('btn-toggle-recall'),
     btnToggleLegend: document.getElementById('btn-toggle-legend'),
@@ -319,19 +344,23 @@
       .toLowerCase();
   }
 
-  function resolveNodeIconHtml(node) {
-    if (!node) return null;
-    if (node.iconImg) {
-      return `<img class="mm-node-img" src="${escapeHtml(node.iconImg)}" alt="" loading="lazy" draggable="false" />`;
-    }
-    if (!node.iconId) return null;
+  function getSvgByIconId(iconId) {
+    if (!iconId) return null;
     const fn =
       window.COLOR_ICONS && typeof window.COLOR_ICONS.getColorIconSvg === 'function'
         ? window.COLOR_ICONS.getColorIconSvg
         : null;
     if (!fn) return null;
-    const svg = fn(node.iconId);
+    const svg = fn(iconId);
     return svg && typeof svg === 'string' && svg.includes('<svg') ? svg : null;
+  }
+
+  function resolveNodeIconHtml(node) {
+    if (!node) return null;
+    if (node.iconImg) {
+      return `<img class="mm-node-img" src="${escapeHtml(node.iconImg)}" alt="" loading="lazy" draggable="false" />`;
+    }
+    return getSvgByIconId(node.iconId);
   }
 
   let toastTimer = null;
@@ -370,104 +399,210 @@
     } catch (_) {
       // ignore
     }
-    updateProgressUI();
   }
 
-  function updateProgressUI() {
-    const total = state.graph.nodes.length || 1000;
-    const totalFormatted = total.toLocaleString('vi-VN');
-    if (els.hudTitle) {
-      els.hudTitle.textContent = `Mindmap 2D • Top ${totalFormatted}`;
+  function getMasteredCount(list) {
+    let count = 0;
+    for (const n of list) {
+      if (state.masteryMap.get(n.id) === 'mastered') count += 1;
     }
-    if (els.progressBadge) {
-      els.progressBadge.textContent = `Đã nghe ${state.exploredIds.size} / ${totalFormatted}`;
+    return count;
+  }
+
+  function updateProgressBadges() {
+    const allNodes = state.graph.nodes || [];
+    const totalAll = allNodes.length || 1000;
+    const masteredAll = getMasteredCount(allNodes);
+
+    if (els.hubProgressBadge) {
+      els.hubProgressBadge.textContent = `Đã thuộc ${masteredAll} / ${totalAll.toLocaleString('vi-VN')} từ`;
+    }
+    if (els.hubProgressFill) {
+      const pct = totalAll > 0 ? Math.round((masteredAll / totalAll) * 100) : 0;
+      els.hubProgressFill.style.width = `${pct}%`;
+    }
+
+    if (state.activeClusterId && els.topicProgressBadge) {
+      const topicNodes = state.clusterNodesMap.get(state.activeClusterId) || [];
+      const masteredTopic = getMasteredCount(topicNodes);
+      els.topicProgressBadge.textContent = `Đã thuộc ${masteredTopic} / ${topicNodes.length}`;
     }
   }
 
-  // Scalable 2-Ring Radial Layout + Spatial-Hash Accelerated AABB Solver
-  function computeMindmapLayout() {
+  // SCREEN 1: 17-Topic Library Hub
+  function renderHubCategoryTabs() {
+    if (!els.hubCatTabs) return;
+    const categories = state.graph.categories || [];
     const clusters = state.graph.clusters || [];
-    const nodes = state.graph.nodes || [];
-    state.clusterPos.clear();
+
+    const tabs = [
+      `<button type="button" class="hub-cat-tab ${
+        state.hubCategoryFilter === 'all' ? 'is-active' : ''
+      }" role="tab" aria-selected="${state.hubCategoryFilter === 'all'}" data-hub-cat="all">Tất cả (${
+        clusters.length
+      })</button>`,
+    ];
+
+    for (const cat of categories) {
+      const count = clusters.filter((c) => c.category === cat.id).length;
+      const isAct = state.hubCategoryFilter === cat.id;
+      tabs.push(
+        `<button type="button" class="hub-cat-tab ${
+          isAct ? 'is-active' : ''
+        }" role="tab" aria-selected="${isAct}" data-hub-cat="${escapeHtml(cat.id)}">${escapeHtml(
+          cat.name
+        )} (${count})</button>`
+      );
+    }
+
+    els.hubCatTabs.innerHTML = tabs.join('');
+  }
+
+  function renderTopicCardHtml(cl) {
+    const list = state.clusterNodesMap.get(cl.id) || [];
+    const mastered = getMasteredCount(list);
+    const pct = list.length > 0 ? Math.round((mastered / list.length) * 100) : 0;
+    const iconSvg = getSvgByIconId(cl.iconId) || '';
+
+    const cefrCounts = { A1: 0, A2: 0, B1: 0, B2: 0 };
+    for (const n of list) {
+      if (cefrCounts[n.cefr] !== undefined) cefrCounts[n.cefr] += 1;
+    }
+    const cefrText = Object.entries(cefrCounts)
+      .filter(([, cnt]) => cnt > 0)
+      .map(([lvl, cnt]) => `${lvl}: ${cnt}`)
+      .join(' · ');
+
+    const previewWords = list
+      .slice(0, 5)
+      .map((n) => n.display)
+      .join(', ');
+
+    return `
+      <button type="button" class="topic-card" data-topic-id="${escapeHtml(cl.id)}">
+        <div class="topic-card-top">
+          <span class="topic-card-icon" aria-hidden="true">${iconSvg}</span>
+          <div class="topic-card-titles">
+            <div class="topic-card-name">${escapeHtml(cl.name)}</div>
+            <div class="topic-card-de">${escapeHtml(cl.nameDe)}</div>
+          </div>
+          <span class="topic-card-count">${list.length} từ</span>
+        </div>
+        <div class="topic-card-cefr">${escapeHtml(cefrText)}</div>
+        <div class="topic-card-preview">${escapeHtml(previewWords)}...</div>
+        <div class="topic-card-progress">
+          <span class="topic-card-progress-label">Đã thuộc ${mastered} / ${list.length}</span>
+          <div class="hub-progress-track">
+            <div class="hub-progress-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  function renderTopicHub() {
+    updateProgressBadges();
+    renderHubCategoryTabs();
+    if (!els.hubTopicsContainer) return;
+
+    const categories = state.graph.categories || [];
+    const clusters = state.graph.clusters || [];
+
+    const visibleCats =
+      state.hubCategoryFilter === 'all'
+        ? categories
+        : categories.filter((c) => c.id === state.hubCategoryFilter);
+
+    els.hubTopicsContainer.innerHTML = visibleCats
+      .map((cat) => {
+        const catClusters = clusters.filter((cl) => cl.category === cat.id);
+        if (catClusters.length === 0) return '';
+        const cardsHtml = catClusters.map(renderTopicCardHtml).join('');
+        return `
+          <section class="hub-category-section">
+            <h2 class="hub-category-heading">${escapeHtml(cat.name)}</h2>
+            <div class="topic-cards-grid">${cardsHtml}</div>
+          </section>
+        `;
+      })
+      .join('');
+  }
+
+  function showTopicHub() {
+    state.screen = 'hub';
+    state.selectedNodeId = null;
+    stopAudio();
+    if (els.wordPopup) els.wordPopup.hidden = true;
+    document.body.classList.remove('is-mindmap-mode');
+    if (els.mindmapScreen) els.mindmapScreen.hidden = true;
+    if (els.topicHub) els.topicHub.hidden = false;
+    renderTopicHub();
+  }
+
+  // SCREEN 2: Dedicated Single-Topic 2D Mindmap Layout & Rendering
+  function getSubBranches(topicNodes) {
+    const groups = new Map();
+    if (state.branchMode === 'cefr') {
+      for (const lvl of ['A1', 'A2', 'B1', 'B2']) {
+        const list = topicNodes.filter((n) => n.cefr === lvl);
+        if (list.length > 0) {
+          const meta = CEFR_META[lvl] || { label: lvl, color: '#475569' };
+          groups.set(lvl, { id: lvl, label: meta.label, color: meta.color, nodes: list });
+        }
+      }
+    } else {
+      for (const catKey of Object.keys(CATEGORY_META)) {
+        const list = topicNodes.filter((n) => n.category === catKey);
+        if (list.length > 0) {
+          const meta = CATEGORY_META[catKey];
+          groups.set(catKey, { id: catKey, label: meta.label, color: meta.color, nodes: list });
+        }
+      }
+    }
+    return Array.from(groups.values());
+  }
+
+  function computeTopicLayout(clusterId) {
+    const topicNodes = state.clusterNodesMap.get(clusterId) || [];
+    const subBranches = getSubBranches(topicNodes);
+    state.subBranchPos.clear();
     state.nodePos.clear();
 
-    const totalClusters = Math.max(clusters.length, 1);
+    const boxes = [];
+    boxes.push({ id: '__topic_root__', x: 0, y: 0, w: 250, h: 72, fixed: true });
 
-    // 1. Place Cluster Hubs in 2 concentric rings when > 10 clusters, or 1 ring when <= 10
-    if (totalClusters > 10) {
-      const innerCount = 6;
-      const outerCount = totalClusters - innerCount;
-      clusters.forEach((cl, idx) => {
-        if (idx < innerCount) {
-          const angle = -Math.PI / 2 + (idx / innerCount) * Math.PI * 2;
-          state.clusterPos.set(cl.id, {
-            x: Math.cos(angle) * 1150,
-            y: Math.sin(angle) * 1150,
-            angle,
-            isInner: true,
-          });
-        } else {
-          const oIdx = idx - innerCount;
-          const angle = -Math.PI / 2 + ((oIdx + 0.5) / outerCount) * Math.PI * 2;
-          state.clusterPos.set(cl.id, {
-            x: Math.cos(angle) * 2650,
-            y: Math.sin(angle) * 2650,
-            angle,
-            isInner: false,
-          });
-        }
-      });
-    } else {
-      clusters.forEach((cl, idx) => {
-        const angle = -Math.PI / 2 + (idx / totalClusters) * Math.PI * 2;
-        state.clusterPos.set(cl.id, {
-          x: Math.cos(angle) * 680,
-          y: Math.sin(angle) * 680,
-          angle,
-          isInner: false,
-        });
-      });
-    }
+    const sbCount = Math.max(subBranches.length, 1);
+    const sbRadius = sbCount <= 3 ? 380 : 460;
 
-    // 2. Group nodes by cluster and fan around each Cluster Hub
-    const byCluster = new Map();
-    for (const n of nodes) {
-      if (!byCluster.has(n.cluster)) byCluster.set(n.cluster, []);
-      byCluster.get(n.cluster).push(n);
-    }
+    subBranches.forEach((sb, idx) => {
+      const angle = -Math.PI / 2 + (idx / sbCount) * Math.PI * 2;
+      const sx = Math.cos(angle) * sbRadius;
+      const sy = Math.sin(angle) * sbRadius;
+      state.subBranchPos.set(sb.id, { x: sx, y: sy, angle, sb });
+      boxes.push({ id: `sb:${sb.id}`, x: sx, y: sy, w: 205, h: 58, fixed: true });
 
-    const boxes = []; // { id, x, y, w, h, fixed }
-    boxes.push({ id: '__root__', x: 0, y: 0, w: 250, h: 68, fixed: true });
-
-    for (const cl of clusters) {
-      const cp = state.clusterPos.get(cl.id);
-      boxes.push({ id: `cl:${cl.id}`, x: cp.x, y: cp.y, w: 220, h: 70, fixed: true });
-
-      const list = byCluster.get(cl.id) || [];
-      const arcRadii = [250, 480, 710, 940, 1170, 1400];
-      const perRing = [7, 13, 19, 25, 32, 40];
+      const list = sb.nodes;
+      const arcRadii = [280, 500, 720, 940];
+      const perRing = [6, 10, 14, 18];
       let cursor = 0;
 
       for (let rIdx = 0; rIdx < arcRadii.length && cursor < list.length; rIdx += 1) {
         const ringCap = Math.min(perRing[rIdx], list.length - cursor);
         const radius = arcRadii[rIdx];
-        // Inner clusters fan in full 360 around hub; outer clusters fan outward
-        const fullCircle = cp.isInner || totalClusters > 10;
-        const sectorHalf = fullCircle ? Math.PI : Math.min(0.34, 0.1 + ringCap * 0.032);
+        const sectorHalf = sbCount <= 2 ? Math.PI * 0.45 : Math.min(0.55, 0.14 + ringCap * 0.04);
 
         for (let k = 0; k < ringCap; k += 1) {
           const n = list[cursor++];
-          const a = fullCircle
-            ? cp.angle + (k / ringCap) * Math.PI * 2
-            : cp.angle + (ringCap === 1 ? 0 : k / (ringCap - 1) - 0.5) * 2 * sectorHalf;
-          const x = cp.x + Math.cos(a) * radius;
-          const y = cp.y + Math.sin(a) * radius;
+          const frac = ringCap === 1 ? 0 : k / (ringCap - 1) - 0.5;
+          const a = angle + frac * 2 * sectorHalf;
+          const x = sx + Math.cos(a) * radius;
+          const y = sy + Math.sin(a) * radius;
           boxes.push({ id: n.id, x, y, w: 204, h: 78, fixed: false });
         }
       }
-    }
+    });
 
-    // 3. Spatial-Hash Grid Accelerated AABB Collision Solver (O(N) per iteration)
+    // Spatial-Hash Grid Accelerated AABB Collision Solver (0 overlaps!)
     const padX = 24;
     const padY = 22;
     const cellSize = 240;
@@ -478,9 +613,7 @@
 
       for (let i = 0; i < boxes.length; i += 1) {
         const b = boxes[i];
-        const cx = Math.floor(b.x / cellSize);
-        const cy = Math.floor(b.y / cellSize);
-        const key = `${cx},${cy}`;
+        const key = `${Math.floor(b.x / cellSize)},${Math.floor(b.y / cellSize)}`;
         if (!grid.has(key)) grid.set(key, []);
         grid.get(key).push(i);
       }
@@ -559,54 +692,54 @@
     }
 
     state.bounds = {
-      minX: minX - 160,
-      maxX: maxX + 160,
-      minY: minY - 160,
-      maxY: maxY + 160,
+      minX: minX - 140,
+      maxX: maxX + 140,
+      minY: minY - 140,
+      maxY: maxY + 140,
     };
+
+    return subBranches;
   }
 
-  // Render Infinite Mindmap World (Hubs, Word Nodes, Static Tree & Intra-Cluster SVG Edges)
-  function renderMindmapWorld() {
-    if (!els.nodesLayer || !els.edgesSvg) return;
+  function renderTopicMindmap(clusterId, subBranches) {
+    if (!els.nodesLayer || !els.edgesSvg || !els.edgesActiveSvg) return;
+    const cl = state.clusterMap.get(clusterId);
+    const topicNodes = state.clusterNodesMap.get(clusterId) || [];
+    if (!cl) return;
 
-    const clusters = state.graph.clusters || [];
-    const nodes = state.graph.nodes || [];
-    const links = state.graph.links || [];
-    const totalFormatted = nodes.length.toLocaleString('vi-VN');
-
+    els.edgesActiveSvg.innerHTML = '';
     const svgParts = [];
 
-    // Trunk edges: Root (0,0) -> Cluster Hubs
-    for (const cl of clusters) {
-      const cp = state.clusterPos.get(cl.id);
-      if (!cp) continue;
-      const c1x = cp.x * 0.45;
-      const c1y = cp.y * 0.15;
-      const c2x = cp.x * 0.55;
-      const c2y = cp.y * 0.85;
+    // 1. Trunk edges: Topic Root (0,0) -> Sub-branch Hubs
+    for (const sb of subBranches) {
+      const sp = state.subBranchPos.get(sb.id);
+      if (!sp) continue;
+      const c1x = sp.x * 0.45;
+      const c1y = sp.y * 0.15;
+      const c2x = sp.x * 0.55;
+      const c2y = sp.y * 0.85;
       svgParts.push(
-        `<path class="mm-trunk-edge" d="M 0 0 C ${c1x} ${c1y}, ${c2x} ${c2y}, ${cp.x} ${cp.y}" />`
+        `<path class="mm-trunk-edge" style="stroke:${sb.color}" d="M 0 0 C ${c1x} ${c1y}, ${c2x} ${c2y}, ${sp.x} ${sp.y}" />`
       );
     }
 
-    // Branch edges: Cluster Hub -> Word Nodes
-    for (const n of nodes) {
-      const cp = state.clusterPos.get(n.cluster);
+    // 2. Branch edges: Sub-branch Hub -> Word Nodes
+    for (const n of topicNodes) {
+      const sbKey = state.branchMode === 'cefr' ? n.cefr : n.category;
+      const sp = state.subBranchPos.get(sbKey);
       const np = state.nodePos.get(n.id);
-      if (!cp || !np) continue;
-      const mx = (cp.x + np.x) / 2;
-      const my = cp.y + (np.y - cp.y) * 0.35;
+      if (!sp || !np) continue;
+      const mx = (sp.x + np.x) / 2;
+      const my = sp.y + (np.y - sp.y) * 0.35;
       svgParts.push(
-        `<path class="mm-branch-edge" data-branch-node="${escapeHtml(n.id)}" d="M ${cp.x} ${cp.y} Q ${mx} ${my} ${np.x} ${np.y}" />`
+        `<path class="mm-branch-edge" data-branch-node="${escapeHtml(n.id)}" d="M ${sp.x} ${sp.y} Q ${mx} ${my} ${np.x} ${np.y}" />`
       );
     }
 
-    // Subtle intra-cluster semantic links (cross-cluster links render on #mindmap-edges-active when focused)
-    for (const l of links) {
-      const nodeA = state.nodeMap.get(l.source);
-      const nodeB = state.nodeMap.get(l.target);
-      if (!nodeA || !nodeB || nodeA.cluster !== nodeB.cluster) continue;
+    // 3. Subtle intra-topic semantic links
+    const topicNodeIds = new Set(topicNodes.map((n) => n.id));
+    for (const l of state.graph.links || []) {
+      if (!topicNodeIds.has(l.source) || !topicNodeIds.has(l.target)) continue;
       const a = state.nodePos.get(l.source);
       const b = state.nodePos.get(l.target);
       if (!a || !b) continue;
@@ -622,33 +755,39 @@
 
     els.edgesSvg.innerHTML = svgParts.join('');
 
-    const rootHtml = `<div class="mm-root-hub" style="left:0px;top:0px;">🇩🇪 Top ${totalFormatted} Tiếng Đức</div>`;
+    // 4. Render Topic Root Hub, Sub-branch Hubs, and Topic Word Nodes
+    const topicIconSvg = getSvgByIconId(cl.iconId) || '';
+    const rootHtml = `
+      <div class="mm-root-hub" style="left:0px;top:0px;">
+        <span class="mm-root-icon" aria-hidden="true">${topicIconSvg}</span>
+        <span>${escapeHtml(cl.name)} (${topicNodes.length} từ)</span>
+      </div>
+    `;
 
-    const clusterHtml = clusters
-      .map((cl) => {
-        const cp = state.clusterPos.get(cl.id);
-        const count = nodes.filter((n) => n.cluster === cl.id).length;
+    const sbHtml = subBranches
+      .map((sb) => {
+        const sp = state.subBranchPos.get(sb.id);
         return `
           <button
             type="button"
             class="mm-cluster-hub"
-            data-cluster-id="${escapeHtml(cl.id)}"
-            style="left:${cp.x}px;top:${cp.y}px;"
+            data-subbranch-id="${escapeHtml(sb.id)}"
+            style="left:${sp.x}px;top:${sp.y}px;border-color:${sb.color};"
           >
-            <div class="mm-cluster-name">${escapeHtml(cl.name)}</div>
-            <div class="mm-cluster-sub">${escapeHtml(cl.nameDe)} • ${count} từ</div>
+            <div class="mm-cluster-name" style="color:${sb.color}">${escapeHtml(sb.label)}</div>
+            <div class="mm-cluster-sub">${sb.nodes.length} từ</div>
           </button>
         `;
       })
       .join('');
 
-    const nodesHtml = nodes
+    const nodesHtml = topicNodes
       .map((n) => {
         const np = state.nodePos.get(n.id);
-        const iconSvg = resolveNodeIconHtml(n);
-        const noIconClass = iconSvg ? '' : 'mm-node--no-icon';
-        const iconHtml = iconSvg
-          ? `<span class="mm-node-icon" aria-hidden="true">${iconSvg}</span>`
+        const iconHtml = resolveNodeIconHtml(n);
+        const noIconClass = iconHtml ? '' : 'mm-node--no-icon';
+        const iconWrap = iconHtml
+          ? `<span class="mm-node-icon" aria-hidden="true">${iconHtml}</span>`
           : '';
         const hideEn = state.activeRecallMode;
         const enHtml = hideEn
@@ -664,7 +803,7 @@
             role="button"
             aria-label="${escapeHtml(n.display)} (${escapeHtml(n.english)})"
           >
-            ${iconHtml}
+            ${iconWrap}
             <div class="mm-node-body">
               <div class="mm-node-top">
                 <span class="mm-node-de">${escapeHtml(n.display)}</span>
@@ -676,7 +815,34 @@
       })
       .join('');
 
-    els.nodesLayer.innerHTML = rootHtml + clusterHtml + nodesHtml;
+    els.nodesLayer.innerHTML = rootHtml + sbHtml + nodesHtml;
+  }
+
+  function openTopicMindmap(clusterId, targetNodeId = null) {
+    if (!state.clusterMap.has(clusterId)) return;
+    state.screen = 'mindmap';
+    state.activeClusterId = clusterId;
+    state.selectedNodeId = null;
+    stopAudio();
+    if (els.wordPopup) els.wordPopup.hidden = true;
+
+    document.body.classList.add('is-mindmap-mode');
+    if (els.topicHub) els.topicHub.hidden = true;
+    if (els.mindmapScreen) els.mindmapScreen.hidden = false;
+
+    if (els.clusterSelect) els.clusterSelect.value = clusterId;
+    updateProgressBadges();
+
+    const subBranches = computeTopicLayout(clusterId);
+    renderTopicMindmap(clusterId, subBranches);
+    updateCanvasHighlight();
+
+    if (targetNodeId && state.nodePos.has(targetNodeId)) {
+      centerOn(0, 0, 0.88);
+      selectWordNode(targetNodeId, true);
+    } else {
+      centerOn(0, 0, 0.88);
+    }
   }
 
   // Camera Pan & Zoom
@@ -720,13 +886,13 @@
     const vh = window.innerHeight;
     const bw = state.bounds.maxX - state.bounds.minX;
     const bh = state.bounds.maxY - state.bounds.minY;
-    const z = Math.max(MIN_ZOOM, Math.min(1.0, Math.min((vw - 40) / bw, (vh - 120) / bh)));
+    const z = Math.max(MIN_ZOOM, Math.min(1.05, Math.min((vw - 40) / bw, (vh - 140) / bh)));
     const cx = (state.bounds.minX + state.bounds.maxX) / 2;
     const cy = (state.bounds.minY + state.bounds.maxY) / 2;
     centerOn(cx, cy, z);
   }
 
-  // Highlighting, Dedicated Active Edge Layer & Elevated Pop-up
+  // Highlighting, Active Edge Layer & Elevated Pop-up
   function renderActiveEdges(selId) {
     if (!els.edgesActiveSvg) return;
     if (!selId) {
@@ -743,6 +909,7 @@
 
     const parts = [];
     for (const e of edges) {
+      if (e.neighbor.cluster !== state.activeClusterId) continue;
       const b = state.nodePos.get(e.neighbor.id);
       if (!b) continue;
       const color = (LINK_META[e.type] && LINK_META[e.type].color) || '#94A3B8';
@@ -765,7 +932,9 @@
 
     const neighbors = new Set();
     if (selId && state.adjMap.has(selId)) {
-      for (const e of state.adjMap.get(selId)) neighbors.add(e.neighbor.id);
+      for (const e of state.adjMap.get(selId)) {
+        if (e.neighbor.cluster === state.activeClusterId) neighbors.add(e.neighbor.id);
+      }
     }
 
     renderActiveEdges(selId);
@@ -807,15 +976,15 @@
     const cat = CATEGORY_META[node.category] || CATEGORY_META.grammar;
 
     els.popupCard.className = `popup-card cat--${node.category}`;
-    const popupSvg = resolveNodeIconHtml(node);
-    if (popupSvg) {
-      els.popupVisualCue.innerHTML = popupSvg;
+    const popupIcon = resolveNodeIconHtml(node);
+    if (popupIcon) {
+      els.popupVisualCue.innerHTML = popupIcon;
       els.popupVisualCue.hidden = false;
     } else {
       els.popupVisualCue.innerHTML = '';
       els.popupVisualCue.hidden = true;
     }
-    els.popupCatBadge.textContent = cat.label;
+    els.popupCatBadge.textContent = cat.short;
     els.popupRankBadge.textContent = `#${node.rank}`;
     els.popupCefrBadge.textContent = node.cefr || 'A1';
     els.popupGerman.textContent = node.display;
@@ -838,11 +1007,19 @@
     els.popupConnChips.innerHTML = edges
       .map((e) => {
         const lMeta = LINK_META[e.type] || LINK_META.topic;
-        const label = e.label ? ` (${e.label})` : '';
+        const isPortal = e.neighbor.cluster !== state.activeClusterId;
+        const targetCluster = state.clusterMap.get(e.neighbor.cluster);
+        const portalTag =
+          isPortal && targetCluster ? ` ↗ ${targetCluster.name}` : e.label ? ` (${e.label})` : '';
         return `
-          <button type="button" class="conn-chip" data-jump-id="${escapeHtml(e.neighbor.id)}">
+          <button
+            type="button"
+            class="conn-chip ${isPortal ? 'conn-chip--portal' : ''}"
+            data-jump-id="${escapeHtml(e.neighbor.id)}"
+            data-jump-cluster="${escapeHtml(e.neighbor.cluster)}"
+          >
             <span class="conn-chip-dot" style="background:${lMeta.color}"></span>
-            <span>${escapeHtml(e.neighbor.display)}${escapeHtml(label)}</span>
+            <span>${escapeHtml(e.neighbor.display)}${escapeHtml(portalTag)}</span>
           </button>
         `;
       })
@@ -854,6 +1031,11 @@
   function selectWordNode(nodeId, shouldPan = true) {
     const node = state.nodeMap.get(nodeId);
     if (!node) return;
+
+    if (node.cluster !== state.activeClusterId) {
+      openTopicMindmap(node.cluster, node.id);
+      return;
+    }
 
     state.selectedNodeId = node.id;
     markExplored(node.id);
@@ -890,33 +1072,25 @@
     } catch (_) {
       // ignore
     }
+    updateProgressBadges();
     const node = state.nodeMap.get(id);
     if (node) renderPopup(node);
   }
 
-  // Controls & Search
+  // Controls & Global 1,000-Word Search
   function buildControls() {
     if (els.clusterSelect) {
-      const opts = state.graph.clusters
-        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
+      const categories = state.graph.categories || [];
+      const clusters = state.graph.clusters || [];
+      els.clusterSelect.innerHTML = categories
+        .map((cat) => {
+          const opts = clusters
+            .filter((cl) => cl.category === cat.id)
+            .map((cl) => `<option value="${escapeHtml(cl.id)}">${escapeHtml(cl.name)}</option>`)
+            .join('');
+          return `<optgroup label="${escapeHtml(cat.name)}">${opts}</optgroup>`;
+        })
         .join('');
-      els.clusterSelect.innerHTML = `<option value="all">${state.graph.clusters.length} cụm chủ đề</option>${opts}`;
-    }
-
-    if (els.cefrFilterGroup) {
-      els.cefrFilterGroup.addEventListener('click', (e) => {
-        const btn = e.target.closest('.legend-cat-btn');
-        if (!btn) return;
-        state.activeCefr = btn.dataset.cefr || 'all';
-        els.cefrFilterGroup.querySelectorAll('.legend-cat-btn').forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.cefr === state.activeCefr);
-        });
-        if (state.selectedNodeId) {
-          state.selectedNodeId = null;
-          els.wordPopup.hidden = true;
-        }
-        updateCanvasHighlight();
-      });
     }
 
     if (els.legendCats) {
@@ -933,12 +1107,12 @@
     }
   }
 
-  function updateSearchDropdown() {
-    if (!els.searchInput || !els.searchDropdown) return;
-    const q = normalizeText(els.searchInput.value);
+  function renderGlobalSearchDropdown(inputEl, dropdownEl) {
+    if (!inputEl || !dropdownEl) return;
+    const q = normalizeText(inputEl.value);
     if (!q) {
-      els.searchDropdown.hidden = true;
-      els.searchDropdown.innerHTML = '';
+      dropdownEl.hidden = true;
+      dropdownEl.innerHTML = '';
       return;
     }
 
@@ -952,33 +1126,100 @@
           normalizeText(n.english).includes(q) ||
           normalizeText(n.vietnamese).includes(q)
       )
-      .slice(0, 10);
+      .slice(0, 12);
 
     if (matches.length === 0) {
-      els.searchDropdown.innerHTML =
+      dropdownEl.innerHTML =
         '<div class="search-item"><span class="search-item-meta">Không tìm thấy từ phù hợp</span></div>';
-      els.searchDropdown.hidden = false;
+      dropdownEl.hidden = false;
       return;
     }
 
-    els.searchDropdown.innerHTML = matches
+    dropdownEl.innerHTML = matches
       .map((n) => {
         const meta = CATEGORY_META[n.category] || CATEGORY_META.grammar;
+        const cl = state.clusterMap.get(n.cluster);
+        const clName = cl ? cl.name : n.cluster;
         return `
-          <button type="button" class="search-item" data-search-id="${escapeHtml(n.id)}">
+          <button
+            type="button"
+            class="search-item"
+            data-search-id="${escapeHtml(n.id)}"
+            data-search-cluster="${escapeHtml(n.cluster)}"
+          >
             <span class="search-item-de" style="color:${meta.color}">#${escapeHtml(n.rank)} ${escapeHtml(
           n.display
         )}</span>
-            <span class="search-item-meta">${escapeHtml(n.english)} • ${escapeHtml(n.vietnamese)}</span>
+            <span class="search-item-meta">${escapeHtml(n.english)} • ${escapeHtml(clName)}</span>
           </button>
         `;
       })
       .join('');
-    els.searchDropdown.hidden = false;
+    dropdownEl.hidden = false;
   }
 
   // Event Binding
   function bindEvents() {
+    // Screen 1: Hub Events
+    if (els.hubCatTabs) {
+      els.hubCatTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.hub-cat-tab');
+        if (!tab) return;
+        state.hubCategoryFilter = tab.dataset.hubCat || 'all';
+        renderTopicHub();
+      });
+    }
+
+    if (els.hubTopicsContainer) {
+      els.hubTopicsContainer.addEventListener('click', (e) => {
+        const card = e.target.closest('.topic-card');
+        if (!card || !card.dataset.topicId) return;
+        openTopicMindmap(card.dataset.topicId);
+      });
+    }
+
+    if (els.hubSearchInput && els.hubSearchDropdown) {
+      els.hubSearchInput.addEventListener('input', () =>
+        renderGlobalSearchDropdown(els.hubSearchInput, els.hubSearchDropdown)
+      );
+      els.hubSearchInput.addEventListener('focus', () =>
+        renderGlobalSearchDropdown(els.hubSearchInput, els.hubSearchDropdown)
+      );
+      els.hubSearchDropdown.addEventListener('click', (e) => {
+        const item = e.target.closest('.search-item');
+        if (!item || !item.dataset.searchId) return;
+        els.hubSearchDropdown.hidden = true;
+        els.hubSearchInput.value = '';
+        openTopicMindmap(item.dataset.searchCluster, item.dataset.searchId);
+      });
+    }
+
+    // Screen 2: Back to Hub & Branch Mode
+    if (els.btnBackHub) {
+      els.btnBackHub.addEventListener('click', showTopicHub);
+    }
+
+    if (els.btnBranchMode) {
+      els.btnBranchMode.addEventListener('click', () => {
+        state.branchMode = state.branchMode === 'pos' ? 'cefr' : 'pos';
+        els.btnBranchMode.textContent =
+          state.branchMode === 'pos' ? 'Nhánh: Giống/Loại' : 'Nhánh: Cấp độ CEFR';
+        if (state.activeClusterId) {
+          const prevSel = state.selectedNodeId;
+          const subBranches = computeTopicLayout(state.activeClusterId);
+          renderTopicMindmap(state.activeClusterId, subBranches);
+          updateCanvasHighlight();
+          if (prevSel && state.nodePos.has(prevSel)) {
+            const pos = state.nodePos.get(prevSel);
+            const popupOffset = window.innerWidth >= 768 ? 140 : 200;
+            centerOn(pos.x, pos.y, state.zoom, popupOffset);
+          } else {
+            centerOn(0, 0, state.zoom);
+          }
+        }
+      });
+    }
+
     // Viewport Pan & Pinch-Zoom
     if (els.viewport) {
       els.viewport.addEventListener('pointerdown', (e) => {
@@ -1037,10 +1278,10 @@
               selectWordNode(nodeEl.dataset.nodeId, true);
               return;
             }
-            const clusterEl = e.target.closest('.mm-cluster-hub');
-            if (clusterEl) {
-              const cp = state.clusterPos.get(clusterEl.dataset.clusterId);
-              if (cp) centerOn(cp.x, cp.y, 0.85);
+            const subEl = e.target.closest('.mm-cluster-hub');
+            if (subEl && subEl.dataset.subbranchId) {
+              const sp = state.subBranchPos.get(subEl.dataset.subbranchId);
+              if (sp) centerOn(sp.x, sp.y, state.zoom);
               return;
             }
             if (state.selectedNodeId) {
@@ -1064,7 +1305,6 @@
       );
     }
 
-    // Keyboard activation on nodes
     if (els.nodesLayer) {
       els.nodesLayer.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -1087,7 +1327,7 @@
       );
     }
     if (els.btnZoomFit) els.btnZoomFit.addEventListener('click', fitAll);
-    if (els.btnZoomCenter) els.btnZoomCenter.addEventListener('click', () => centerOn(0, 0, 0.72));
+    if (els.btnZoomCenter) els.btnZoomCenter.addEventListener('click', () => centerOn(0, 0, 0.88));
 
     // Pop-up events
     if (els.btnClosePopup) els.btnClosePopup.addEventListener('click', closePopup);
@@ -1107,7 +1347,13 @@
       els.popupConnChips.addEventListener('click', (e) => {
         const chip = e.target.closest('.conn-chip');
         if (!chip) return;
-        selectWordNode(chip.dataset.jumpId, true);
+        const jumpId = chip.dataset.jumpId;
+        const jumpCluster = chip.dataset.jumpCluster;
+        if (jumpCluster && jumpCluster !== state.activeClusterId) {
+          openTopicMindmap(jumpCluster, jumpId);
+        } else if (jumpId) {
+          selectWordNode(jumpId, true);
+        }
       });
     }
 
@@ -1115,12 +1361,14 @@
       if (e.key === 'Escape' && state.selectedNodeId) closePopup();
     });
 
-    // HUD Controls
-    if (els.searchInput) {
-      els.searchInput.addEventListener('input', updateSearchDropdown);
-      els.searchInput.addEventListener('focus', updateSearchDropdown);
-    }
-    if (els.searchDropdown) {
+    // Mindmap HUD Controls
+    if (els.searchInput && els.searchDropdown) {
+      els.searchInput.addEventListener('input', () =>
+        renderGlobalSearchDropdown(els.searchInput, els.searchDropdown)
+      );
+      els.searchInput.addEventListener('focus', () =>
+        renderGlobalSearchDropdown(els.searchInput, els.searchDropdown)
+      );
       els.searchDropdown.addEventListener('click', (e) => {
         const item = e.target.closest('.search-item');
         if (!item || !item.dataset.searchId) return;
@@ -1129,7 +1377,11 @@
         selectWordNode(item.dataset.searchId, true);
       });
     }
+
     document.addEventListener('click', (e) => {
+      if (els.hubSearchDropdown && !e.target.closest('.hub-search-wrap')) {
+        els.hubSearchDropdown.hidden = true;
+      }
       if (els.searchDropdown && !e.target.closest('.hud-search-wrap')) {
         els.searchDropdown.hidden = true;
       }
@@ -1146,13 +1398,7 @@
 
     if (els.clusterSelect) {
       els.clusterSelect.addEventListener('change', (e) => {
-        const cid = e.target.value;
-        if (cid === 'all') {
-          fitAll();
-          return;
-        }
-        const cp = state.clusterPos.get(cid);
-        if (cp) centerOn(cp.x, cp.y, 0.85);
+        openTopicMindmap(e.target.value);
       });
     }
 
@@ -1238,8 +1484,14 @@
 
       state.nodeMap = new Map((data.nodes || []).map((n) => [n.id, n]));
       state.clusterMap = new Map((data.clusters || []).map((c) => [c.id, c]));
-      state.adjMap = new Map();
+      state.clusterNodesMap = new Map((data.clusters || []).map((c) => [c.id, []]));
+      for (const n of data.nodes || []) {
+        if (state.clusterNodesMap.has(n.cluster)) {
+          state.clusterNodesMap.get(n.cluster).push(n);
+        }
+      }
 
+      state.adjMap = new Map();
       for (const link of data.links || []) {
         const a = state.nodeMap.get(link.source);
         const b = state.nodeMap.get(link.target);
@@ -1250,13 +1502,8 @@
         state.adjMap.get(b.id).push({ neighbor: a, type: link.type || 'topic', label: link.label || '' });
       }
 
-      computeMindmapLayout();
-      renderMindmapWorld();
       buildControls();
-      updateProgressUI();
-
-      // Frame near Root & inner clusters so mindmap branches are immediately visible
-      centerOn(0, 0, 0.72);
+      showTopicHub();
     } catch (err) {
       console.error('Failed to load data/graph.json:', err);
       showToast('Không thể tải data/graph.json.');

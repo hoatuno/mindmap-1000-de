@@ -3,151 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mindmap Tiếng Đức 2D — Bản đồ Vô cực Top 200 (Lenguia)</title>
+  <title>Mindmap Tiếng Đức 2D — 17 Chủ Đề • Top 1.000 Từ (Lenguia)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="app-root" class="app-root">
-    <!-- Infinite 2D Pan & Zoom Whiteboard -->
-    <div id="mindmap-viewport" class="mindmap-viewport" aria-label="Bản đồ Mindmap 2D vô cực">
-      <div id="mindmap-world" class="mindmap-world">
-        <svg id="mindmap-edges" class="mindmap-edges" aria-hidden="true"></svg>
-        <svg id="mindmap-edges-active" class="mindmap-edges-active" aria-hidden="true"></svg>
-        <div id="mindmap-nodes-layer" class="mindmap-nodes-layer"></div>
-      </div>
-    </div>
-
-    <!-- Floating Compact Top HUD -->
-    <header class="floating-hud">
-      <div class="hud-bar">
-        <div class="hud-brand">
-          <h1 id="hud-title" class="hud-title">Mindmap 2D • Top 1.000</h1>
-          <span class="hud-progress" id="progress-badge">Đã nghe 0 / 1.000</span>
+    <!-- SCREEN 1 (Default Landing): 17-Topic Library Hub -->
+    <section id="topic-hub" class="topic-hub" aria-label="Thư viện 17 Chủ đề Mindmap">
+      <header class="hub-header">
+        <div class="hub-title-row">
+          <div>
+            <h1 class="hub-title">Mindmap Tiếng Đức 2D</h1>
+            <p class="hub-subtitle">1.000 từ phổ biến nhất Lenguia &bull; Chia 17 chủ đề dễ học</p>
+          </div>
+          <div class="hub-progress-card">
+            <span id="hub-progress-badge" class="hub-progress-text">Đã thuộc 0 / 1.000 từ</span>
+            <div class="hub-progress-track">
+              <div id="hub-progress-fill" class="hub-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="hud-search-wrap">
+        <div class="hub-search-wrap">
           <input
             type="search"
-            id="search-input"
-            class="hud-search-input"
-            placeholder="Tìm #hạng, Đức, Anh, Việt..."
+            id="hub-search-input"
+            class="hub-search-input"
+            placeholder="Tìm bất kỳ từ nào trong 1.000 từ (#hạng, Đức, Anh, Việt)..."
             autocomplete="off"
           />
-          <div id="search-dropdown" class="search-dropdown" hidden></div>
+          <div id="hub-search-dropdown" class="search-dropdown" hidden></div>
         </div>
 
-        <div class="hud-actions">
-          <select id="cluster-select" class="hud-select" aria-label="Nhảy tới cụm chủ đề">
-            <option value="all">10 cụm chủ đề</option>
-          </select>
+        <div id="hub-cat-tabs" class="hub-cat-tabs" role="tablist" aria-label="Nhóm chủ đề lớn"></div>
+      </header>
 
-          <button
-            type="button"
-            id="btn-toggle-sfx"
-            class="hud-pill-btn is-active"
-            aria-pressed="true"
-            title="Âm thanh liên tưởng"
-          >
-            🎵 Âm
-          </button>
+      <main id="hub-topics-container" class="hub-topics-container"></main>
+    </section>
 
-          <button
-            type="button"
-            id="btn-toggle-recall"
-            class="hud-pill-btn"
-            aria-pressed="false"
-            title="Chế độ Tự nhớ"
-          >
-            👁️ Tự nhớ
-          </button>
-
-          <button
-            type="button"
-            id="btn-toggle-legend"
-            class="hud-pill-btn"
-            aria-expanded="false"
-            aria-controls="legend-popover"
-          >
-            🎨 Màu &amp; Lọc
-          </button>
+    <!-- SCREEN 2: Dedicated Single-Topic 2D Infinite Mindmap -->
+    <section id="mindmap-screen" class="mindmap-screen" aria-label="Bản đồ Mindmap Chủ đề" hidden>
+      <div id="mindmap-viewport" class="mindmap-viewport" aria-label="Bản đồ Mindmap 2D vô cực">
+        <div id="mindmap-world" class="mindmap-world">
+          <svg id="mindmap-edges" class="mindmap-edges" aria-hidden="true"></svg>
+          <svg id="mindmap-edges-active" class="mindmap-edges-active" aria-hidden="true"></svg>
+          <div id="mindmap-nodes-layer" class="mindmap-nodes-layer"></div>
         </div>
       </div>
 
-      <!-- Color Legend & CEFR Filter Popover -->
-      <div id="legend-popover" class="legend-popover" hidden>
-        <div class="legend-section-title">Trình độ CEFR</div>
-        <div id="cefr-filter-group" class="legend-cats" role="group" aria-label="Lọc trình độ CEFR">
-          <button type="button" class="legend-cat-btn is-active" data-cefr="all">Tất cả</button>
-          <button type="button" class="legend-cat-btn" data-cefr="A1">A1</button>
-          <button type="button" class="legend-cat-btn" data-cefr="A2">A2</button>
-          <button type="button" class="legend-cat-btn" data-cefr="B1">B1</button>
-          <button type="button" class="legend-cat-btn" data-cefr="B2">B2</button>
+      <!-- Floating Compact Top HUD -->
+      <header class="floating-hud">
+        <div class="hud-bar">
+          <div class="hud-nav-left">
+            <button type="button" id="btn-back-hub" class="hud-back-btn">
+              &larr; Chủ đề
+            </button>
+            <select id="cluster-select" class="hud-select" aria-label="Chuyển chủ đề"></select>
+            <span id="topic-progress-badge" class="hud-progress">Đã thuộc 0 / 0</span>
+          </div>
+
+          <div class="hud-search-wrap">
+            <input
+              type="search"
+              id="search-input"
+              class="hud-search-input"
+              placeholder="Tìm trong 1.000 từ..."
+              autocomplete="off"
+            />
+            <div id="search-dropdown" class="search-dropdown" hidden></div>
+          </div>
+
+          <div class="hud-actions">
+            <button
+              type="button"
+              id="btn-branch-mode"
+              class="hud-pill-btn is-active"
+              title="Đổi cách chia nhánh"
+            >
+              Nhánh: Giống/Loại
+            </button>
+
+            <button
+              type="button"
+              id="btn-toggle-sfx"
+              class="hud-pill-btn is-active"
+              aria-pressed="true"
+              title="Âm thanh liên tưởng"
+            >
+              🎵 Âm
+            </button>
+
+            <button
+              type="button"
+              id="btn-toggle-recall"
+              class="hud-pill-btn"
+              aria-pressed="false"
+              title="Chế độ Tự nhớ"
+            >
+              👁️ Tự nhớ
+            </button>
+
+            <button
+              type="button"
+              id="btn-toggle-legend"
+              class="hud-pill-btn"
+              aria-expanded="false"
+              aria-controls="legend-popover"
+            >
+              🎨 Màu &amp; Lọc
+            </button>
+          </div>
         </div>
-        <div class="legend-section-title">8 Màu Loại từ (Chạm để lọc trên bản đồ)</div>
-        <div id="legend-cats" class="legend-cats"></div>
-        <div class="legend-section-title">4 Màu Đường nối (Synapse)</div>
-        <div class="legend-wires">
-          <span class="wire-item"><i class="wire-swatch wire-swatch--family"></i> Họ từ / Ghép từ</span>
-          <span class="wire-item"><i class="wire-swatch wire-swatch--antonym"></i> Trái nghĩa / Cặp đôi</span>
-          <span class="wire-item"><i class="wire-swatch wire-swatch--collocation"></i> Cụm hay đi cùng</span>
-          <span class="wire-item"><i class="wire-swatch wire-swatch--topic"></i> Cùng chủ đề</span>
+
+        <!-- Color Legend & CEFR Filter Popover -->
+        <div id="legend-popover" class="legend-popover" hidden>
+          <div class="legend-section-title">Trình độ CEFR</div>
+          <div id="cefr-filter-group" class="legend-cats" role="group" aria-label="Lọc trình độ CEFR">
+            <button type="button" class="legend-cat-btn is-active" data-cefr="all">Tất cả</button>
+            <button type="button" class="legend-cat-btn" data-cefr="A1">A1</button>
+            <button type="button" class="legend-cat-btn" data-cefr="A2">A2</button>
+            <button type="button" class="legend-cat-btn" data-cefr="B1">B1</button>
+            <button type="button" class="legend-cat-btn" data-cefr="B2">B2</button>
+          </div>
+          <div class="legend-section-title">8 Màu Loại từ (Chạm để lọc trên bản đồ)</div>
+          <div id="legend-cats" class="legend-cats"></div>
+          <div class="legend-section-title">4 Màu Đường nối (Synapse)</div>
+          <div class="legend-wires">
+            <span class="wire-item"><i class="wire-swatch wire-swatch--family"></i> Họ từ / Ghép từ</span>
+            <span class="wire-item"><i class="wire-swatch wire-swatch--antonym"></i> Trái nghĩa / Cặp đôi</span>
+            <span class="wire-item"><i class="wire-swatch wire-swatch--collocation"></i> Cụm hay đi cùng</span>
+            <span class="wire-item"><i class="wire-swatch wire-swatch--topic"></i> Cùng chủ đề</span>
+          </div>
         </div>
+      </header>
+
+      <!-- Zoom Controls -->
+      <div class="zoom-controls" aria-label="Điều khiển thu phóng bản đồ">
+        <button type="button" id="btn-zoom-out" class="zoom-btn" aria-label="Thu nhỏ">−</button>
+        <span id="zoom-label" class="zoom-label">88%</span>
+        <button type="button" id="btn-zoom-in" class="zoom-btn" aria-label="Phóng to">+</button>
+        <button type="button" id="btn-zoom-fit" class="zoom-btn zoom-btn--wide" title="Xem toàn bộ chủ đề">
+          ⊡ Toàn bộ
+        </button>
+        <button type="button" id="btn-zoom-center" class="zoom-btn zoom-btn--wide" title="Về trung tâm">
+          🎯 Trung tâm
+        </button>
       </div>
-    </header>
 
-    <!-- Bottom-Right Zoom Controls -->
-    <div class="zoom-controls" aria-label="Điều khiển thu phóng bản đồ">
-      <button type="button" id="btn-zoom-out" class="zoom-btn" aria-label="Thu nhỏ">−</button>
-      <span id="zoom-label" class="zoom-label">78%</span>
-      <button type="button" id="btn-zoom-in" class="zoom-btn" aria-label="Phóng to">+</button>
-      <button type="button" id="btn-zoom-fit" class="zoom-btn zoom-btn--wide" title="Xem toàn bộ bản đồ">
-        ⊡ Toàn bộ
-      </button>
-      <button type="button" id="btn-zoom-center" class="zoom-btn zoom-btn--wide" title="Về trung tâm">
-        🎯 Trung tâm
-      </button>
-    </div>
-
-    <!-- Elevated Floating Pop-up Modal Card -->
-    <div id="word-popup" class="word-popup" role="dialog" aria-modal="false" aria-labelledby="popup-german" hidden>
-      <div id="popup-card" class="popup-card">
-        <div class="popup-main-row">
-          <div class="popup-left">
-            <span id="popup-visual-cue" class="popup-visual-cue" aria-hidden="true"></span>
-            <div class="popup-word-block">
-              <div class="popup-word-line">
-                <h2 id="popup-german" class="popup-german">der Tag</h2>
-                <button type="button" id="btn-popup-replay" class="popup-replay-btn" aria-label="Nghe lại">🔊</button>
-                <span id="popup-cat-badge" class="popup-cat-badge">der</span>
-                <span id="popup-rank-badge" class="popup-meta-pill">#1</span>
-                <span id="popup-cefr-badge" class="popup-meta-pill">A1</span>
+      <!-- Elevated Floating Pop-up Modal Card -->
+      <div id="word-popup" class="word-popup" role="dialog" aria-modal="false" aria-labelledby="popup-german" hidden>
+        <div id="popup-card" class="popup-card">
+          <div class="popup-main-row">
+            <div class="popup-left">
+              <span id="popup-visual-cue" class="popup-visual-cue" aria-hidden="true"></span>
+              <div class="popup-word-block">
+                <div class="popup-word-line">
+                  <h2 id="popup-german" class="popup-german">der Tag</h2>
+                  <button type="button" id="btn-popup-replay" class="popup-replay-btn" aria-label="Nghe lại">🔊</button>
+                  <span id="popup-cat-badge" class="popup-cat-badge">der</span>
+                  <span id="popup-rank-badge" class="popup-meta-pill">#1</span>
+                  <span id="popup-cefr-badge" class="popup-meta-pill">A1</span>
+                </div>
+                <div class="popup-meaning-line">
+                  <span id="popup-ipa" class="popup-ipa">/deːɐ̯ taːk/</span>
+                  <span class="popup-sep">&bull;</span>
+                  <span id="popup-english" class="popup-english">day</span>
+                  <span class="popup-sep">&bull;</span>
+                  <span id="popup-vietnamese" class="popup-vietnamese">ngày</span>
+                </div>
               </div>
-              <div class="popup-meaning-line">
-                <span id="popup-ipa" class="popup-ipa">/deːɐ̯ taːk/</span>
-                <span class="popup-sep">&bull;</span>
-                <span id="popup-english" class="popup-english">day</span>
-                <span class="popup-sep">&bull;</span>
-                <span id="popup-vietnamese" class="popup-vietnamese">ngày</span>
+            </div>
+
+            <div class="popup-right">
+              <div id="popup-memory-hook" class="popup-memory-hook" hidden></div>
+              <div class="popup-actions">
+                <button type="button" id="btn-popup-mastered" class="mastery-btn">✓ Đã thuộc</button>
+                <button type="button" id="btn-popup-review" class="mastery-btn">⭐ Cần ôn</button>
+                <button type="button" id="btn-close-popup" class="popup-close-btn" aria-label="Đóng thẻ từ">&times;</button>
               </div>
             </div>
           </div>
 
-          <div class="popup-right">
-            <div id="popup-memory-hook" class="popup-memory-hook" hidden></div>
-            <div class="popup-actions">
-              <button type="button" id="btn-popup-mastered" class="mastery-btn">✓ Đã thuộc</button>
-              <button type="button" id="btn-popup-review" class="mastery-btn">⭐ Cần ôn</button>
-              <button type="button" id="btn-close-popup" class="popup-close-btn" aria-label="Đóng thẻ từ">&times;</button>
-            </div>
+          <div class="popup-connections">
+            <span class="popup-conn-title">Từ nối trực tiếp:</span>
+            <div id="popup-conn-chips" class="popup-conn-chips"></div>
           </div>
         </div>
-
-        <div class="popup-connections">
-          <span class="popup-conn-title">Từ nối trực tiếp:</span>
-          <div id="popup-conn-chips" class="popup-conn-chips"></div>
-        </div>
       </div>
-    </div>
+    </section>
 
     <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
